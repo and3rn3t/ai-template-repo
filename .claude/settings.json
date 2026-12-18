@@ -4,8 +4,11 @@
     "allow": [
       "Bash(git status *)",
       "Bash(git diff)",
+      "Bash(git diff *)",
       "Bash(git log)",
+      "Bash(git log *)",
       "Bash(git show)",
+      "Bash(git show *)",
       "Bash(git branch)",
       "Bash(gh pr view *)",
       "Bash(gh pr list *)",
