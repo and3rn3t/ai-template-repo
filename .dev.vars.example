@@ -1,6 +1,6 @@
-# Local secrets for `wrangler dev` (Workers runtime).
+# Local secrets for `pnpm cf:dev` (Workers runtime). Only the names in cloudflare.config.ts are read.
 #   cp .dev.vars.example .dev.vars
-# In production set each one with: wrangler secret put NAME
+# In production set each one with: pnpm exec cf workers secrets update NAME --worker WORKER_NAME --type secret_text
 # .dev.vars is gitignored and denied to Claude Code reads.
 
 # API_KEY=

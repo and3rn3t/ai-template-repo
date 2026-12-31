@@ -17,7 +17,7 @@
 
 ## Stack
 
-- React + TypeScript + Vite; deployed to Cloudflare Workers (static assets) via wrangler
+- React + TypeScript + Vite; deployed to Cloudflare Workers (static assets) with `cf`, Cloudflare's CLI
 - Package manager: **pnpm** (version pinned in `package.json` `packageManager`; never mix with npm)
 - Node: `>=24` (pinned in `.nvmrc`)
 - Lint/format: ESLint via `@and3rn3t/eslint-config`, Prettier (shared base)
@@ -31,7 +31,7 @@
 ```bash
 pnpm install
 pnpm dev            # Vite dev server
-pnpm cf:dev         # build + wrangler dev (Workers runtime)
+pnpm cf:dev         # cf dev (Workers runtime)
 pnpm lint           # eslint
 pnpm type-check     # tsc --noEmit
 pnpm test           # vitest run --coverage
@@ -42,9 +42,9 @@ pnpm validate       # lint + type-check + test — the gate (also runs on pre-pu
 
 ## Deployment
 
-- Cloudflare Workers via `pnpm cf:deploy` (build + `wrangler deploy`) — only when asked; config lives in `wrangler.jsonc`
+- Cloudflare Workers via `pnpm cf:deploy` (type-check + `cf deploy`, which builds) — only when asked; config lives in `cloudflare.config.ts`
 - Never deploy or commit unless explicitly asked
-- Secrets via `wrangler secret put` (local: `.dev.vars`) — never hardcoded, never logged, never read by AI tools
+- Secrets via `cf workers secrets update` (local: `.dev.vars`) — never hardcoded, never logged, never read by AI tools
 
 ## Code Style
 

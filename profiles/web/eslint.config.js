@@ -2,4 +2,4 @@
 // Add repo-specific rules after the spread.
 import and3rn3t from '@and3rn3t/eslint-config';
 
-export default [...and3rn3t, { ignores: ['dist/', 'coverage/', '.wrangler/'] }];
+export default [...and3rn3t, { ignores: ['dist/', 'coverage/', '.cloudflare/'] }];

@@ -11,7 +11,7 @@ Baseline overhaul: this repo is now the single source for every managed baseline
 
 ### Added
 
-- `profiles/web/`: working React 19 + Vite 8 + Vitest 5 + Workers starter (package.json on pnpm 11, pnpm-workspace.yaml, wrangler.jsonc with static assets + SPA fallback; ESLint, Prettier and tsconfig all from `@and3rn3t/eslint-config@^0.4.0`)
+- `profiles/web/`: working React 19 + Vite 8 + Vitest 5 + Workers starter (package.json on pnpm 11, pnpm-workspace.yaml, cloudflare.config.ts with static assets + SPA fallback; ESLint, Prettier and tsconfig all from `@and3rn3t/eslint-config@^0.4.0`)
 - `profiles/python/`: ci, codeql, pre-commit and renovate files (moved from `tools/templates/python`)
 - consistency, gitleaks and actionlint workflows (were only in `.github/workflow-templates`)
 - `template-check.yml`: Prettier, JSON, pointer, TODO and hook checks, plus an install/validate/build of the web starter
@@ -21,6 +21,7 @@ Baseline overhaul: this repo is now the single source for every managed baseline
 
 ### Changed
 
+- `profiles/web/` runs and deploys with `cf`, Cloudflare's CLI, instead of Wrangler: `cloudflare.config.ts` replaces `wrangler.jsonc`
 - pnpm-first everywhere: ci.yml, husky hooks, Makefile (real targets), CONTRIBUTING
 - Skills moved to `.claude/skills/` (read by Claude Code and VS Code Copilot); testing patterns use Vitest
 - All md/yml/json formatted with the shared Prettier base, which removes formatting-only drift across repos
