@@ -29,7 +29,7 @@ dev: ## Start the Vite dev server
 	$(PM) dev
 
 .PHONY: cf-dev
-cf-dev: ## Run in the Workers runtime (wrangler dev)
+cf-dev: ## Run in the Workers runtime (cf dev)
 	$(PM) cf:dev
 
 .PHONY: lint
@@ -66,4 +66,4 @@ build: ## Production build
 
 .PHONY: clean
 clean: ## Remove build artifacts
-	rm -rf dist/ coverage/ .wrangler/ node_modules/.vite/
+	rm -rf dist/ coverage/ .cloudflare/ node_modules/.vite/

@@ -55,7 +55,7 @@ pnpm dev
 ## Tech stack
 
 - React + TypeScript + Vite
-- Cloudflare Workers (wrangler)
+- Cloudflare Workers (cf)
 
 <!-- Architecture, commands, deployment, etc. go here -->
 

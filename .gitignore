@@ -21,6 +21,7 @@ out/
 .secrets.local.json
 
 # Build caches
+.cloudflare/
 .wrangler/
 .vite/
 *.tsbuildinfo

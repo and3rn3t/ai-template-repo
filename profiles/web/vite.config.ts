@@ -1,9 +1,11 @@
 import { fileURLToPath, URL } from 'node:url';
+import { cloudflare } from '@cloudflare/vite-plugin';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [react()],
+  // The Cloudflare plugin runs and builds the app as the Worker in cloudflare.config.ts. Vitest needs neither.
+  plugins: [react(), ...(process.env.VITEST ? [] : [cloudflare()])],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

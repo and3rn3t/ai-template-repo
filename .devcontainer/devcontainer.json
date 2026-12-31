@@ -1,4 +1,4 @@
-// Dev Container for the web profile (Node 24 + pnpm + wrangler).
+// Dev Container for the web profile (Node 24 + pnpm + cf).
 // Docs: https://containers.dev/implementors/json_reference/
 {
   "name": "and3rn3t web",
@@ -12,7 +12,7 @@
   "forwardPorts": [5173, 8787],
   "portsAttributes": {
     "5173": { "label": "Vite" },
-    "8787": { "label": "wrangler dev" }
+    "8787": { "label": "cf dev" }
   },
   "customizations": {
     "vscode": {

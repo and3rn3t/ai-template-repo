@@ -40,7 +40,7 @@ You get every file, including both profiles. `make new-repo` does the steps belo
 cp -R profiles/web/. . && rm profiles/web/README.md && rm -rf profiles
 ```
 
-Then replace `replace-project-name` (`package.json`, `wrangler.jsonc`, `index.html`, `src/App.tsx`) and fill in `AGENTS.md`.
+Then replace `replace-project-name` (`package.json`, `cloudflare.config.ts`, `index.html`, `src/App.tsx`) and fill in `AGENTS.md`.
 
 **Python**: the profile files go to different places, and the Node-only files must be removed:
 
@@ -62,7 +62,7 @@ make drift REPO=my-repo       # files that exist but differ from this template
 
 ## Tech stack
 
-React 19 · TypeScript 6 · Vite 8 · Vitest 5 · ESLint 10 (`@and3rn3t/eslint-config`) · Prettier 3 · pnpm 11 · Node 24 · Cloudflare Workers (wrangler 4)
+React 19 · TypeScript 6 · Vite 8 · Vitest 5 · ESLint 10 (`@and3rn3t/eslint-config`) · Prettier 3 · pnpm 11 · Node 24 · Cloudflare Workers (cf 1)
 
 ## What's in here
 
@@ -75,7 +75,7 @@ React 19 · TypeScript 6 · Vite 8 · Vitest 5 · ESLint 10 (`@and3rn3t/eslint-c
 | Git hooks       | `.husky/` (commit-msg, pre-commit, pre-push), `commitlint.config.mjs`, `.lintstagedrc.json`                                                                     |
 | Community       | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, issue/PR templates, `CODEOWNERS`, labels                                     |
 | Editor / env    | `.editorconfig`, `.gitattributes`, `.vscode/`, `.devcontainer/`, `.nvmrc`, `.env.example`, `.dev.vars.example`, `Makefile`                                      |
-| Profiles        | `profiles/web/` (package.json, vite, wrangler.jsonc, eslint/prettier/tsconfig, src), `profiles/python/` (ci, codeql, pre-commit, renovate)                      |
+| Profiles        | `profiles/web/` (package.json, vite, cloudflare.config.ts, eslint/prettier/tsconfig, src), `profiles/python/` (ci, codeql, pre-commit, renovate)                |
 | Docs            | `docs/README-STANDARD.md` (scored README shape), README/ARCHITECTURE/PRD/ROADMAP/ADR templates, `docs/AI-CUSTOMIZATION-GUIDE.md`                                |
 
 ## How baseline changes reach other repos

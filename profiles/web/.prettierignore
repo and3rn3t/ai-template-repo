@@ -1,4 +1,4 @@
 dist/
 coverage/
-.wrangler/
+.cloudflare/
 pnpm-lock.yaml

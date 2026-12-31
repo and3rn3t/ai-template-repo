@@ -11,6 +11,7 @@
     "**/node_modules": true,
     "**/dist": true,
     "**/coverage": true,
+    "**/.cloudflare": true,
     "**/.wrangler": true,
     "**/pnpm-lock.yaml": true
   }
