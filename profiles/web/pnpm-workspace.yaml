@@ -13,5 +13,6 @@ minimumReleaseAgeExclude:
   - '@and3rn3t/*'
 
 # Security version pins go here:
-# overrides:
-#   some-package: '>=1.2.3'
+overrides:
+  # cf brings in miniflare, which pins ws 8.23.1 exactly; 8.23.4 fixes its advisories.
+  ws: ^8.23.4
