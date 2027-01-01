@@ -25,7 +25,7 @@ Baseline overhaul: this repo is now the single source for every managed baseline
 - pnpm-first everywhere: ci.yml, husky hooks, Makefile (real targets), CONTRIBUTING
 - Skills moved to `.claude/skills/` (read by Claude Code and VS Code Copilot); testing patterns use Vitest
 - All md/yml/json formatted with the shared Prettier base, which removes formatting-only drift across repos
-- stale.yml now calls the shared reusable workflow; `.github/CODEOWNERS` matches the shipped baseline
+- stale.yml now calls the shared reusable workflow, which closes quiet pull requests and leaves issues alone; `.github/CODEOWNERS` matches the shipped baseline
 - README rewritten: how to start a repo and how baseline changes propagate
 - VS Code recommendations and devcontainer target Node 24 + pnpm + Claude Code
 
