@@ -12,3 +12,5 @@ permissions:
 jobs:
   test:
     uses: and3rn3t/.github/.github/workflows/reusable-python-test.yml@v1
+    with:
+      test-command: ruff check . && ruff format --check . && pytest

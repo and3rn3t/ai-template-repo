@@ -15,7 +15,8 @@ new layouts or configs — copy from there.
 1. From the workspace root, preview with `node tools/new-repo.mjs <name> --type=node|python`,
    then create it with `make new-repo NAME=<name> TYPE=node|python`.
 2. The project name is filled in automatically. Repos created via GitHub's "Use this template" must
-   replace `replace-project-name` by hand (`package.json`, `cloudflare.config.ts`, `index.html`, `src/App.tsx`).
+   replace `replace-project-name` by hand (`package.json`, `cloudflare.config.ts`, `index.html`, `src/App.tsx`;
+   Python: `pyproject.toml`, `src/`, and `replace_project_name` in `src/` and `tests/`).
 3. Fill in the **Project Overview** in `AGENTS.md`. Leave `CLAUDE.md` as a pointer.
 4. Web: `pnpm install && pnpm validate && pnpm build`. Python: `pip install -e ".[dev]" && pytest`,
    then `pre-commit install --hook-type commit-msg`.

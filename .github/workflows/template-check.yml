@@ -1,5 +1,5 @@
-# Self-check for ai-template-repo: keeps the baseline valid and the web starter
-# buildable. Only runs in this repo; repos created from the template skip it
+# Self-check for ai-template-repo: keeps the baseline valid and both starters
+# working. Only runs in this repo; repos created from the template skip it
 # (safe to delete there).
 name: Template check
 
@@ -29,10 +29,13 @@ jobs:
           node-version-file: .nvmrc
 
       # profiles/web/prettier.config.js imports the shared base from
-      # @and3rn3t/eslint-config, so install both (throwaway, not committed).
+      # @and3rn3t/eslint-config, so install both (throwaway, not committed). Their
+      # versions are in a package.json because Renovate does not read this file's
+      # commands.
       - name: Prettier (shared base)
         run: |
-          npm install --prefix . --no-save --no-package-lock --silent prettier@3.9.10 @and3rn3t/eslint-config@0.4.0
+          cp .github/template-check/package.json .
+          npm install --no-package-lock --silent
           npx prettier --config profiles/web/prettier.config.js --check "**/*.{md,yml,yaml,json}"
 
       - name: JSON files parse
@@ -97,3 +100,27 @@ jobs:
       - name: Build + cf dry-run
         working-directory: ${{ runner.temp }}/app
         run: pnpm build && pnpm exec cf deploy --dry-run
+
+  python-starter:
+    name: Python profile works (Python ${{ matrix.python-version }})
+    if: github.repository == 'and3rn3t/ai-template-repo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The versions reusable-python-test.yml tests a new repo with.
+        python-version: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Scaffold starter like new-repo does
+        run: cp -R profiles/python "$RUNNER_TEMP/app"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        working-directory: ${{ runner.temp }}/app
+        run: pip install -e ".[dev]"
+      - name: Lint and test
+        working-directory: ${{ runner.temp }}/app
+        run: ruff check . && ruff format --check . && pytest
