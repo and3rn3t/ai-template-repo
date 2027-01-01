@@ -13,6 +13,7 @@ Baseline overhaul: this repo is now the single source for every managed baseline
 
 - `profiles/web/`: working React 19 + Vite 8 + Vitest 5 + Workers starter (package.json on pnpm 11, pnpm-workspace.yaml, cloudflare.config.ts with static assets + SPA fallback; ESLint, Prettier and tsconfig all from `@and3rn3t/eslint-config@^0.4.0`)
 - `profiles/python/`: ci, codeql, pre-commit and renovate files (moved from `tools/templates/python`)
+- `profiles/python/`: a package and one test, so that a new Python repo passes its first CI; `template-check.yml` installs, lints and tests it
 - consistency, gitleaks and actionlint workflows (were only in `.github/workflow-templates`)
 - `template-check.yml`: Prettier, JSON, pointer, TODO and hook checks, plus an install/validate/build of the web starter
 - `.claude/hooks/format-edited-file.sh` PostToolUse hook; `.dev.vars.example`
@@ -31,6 +32,7 @@ Baseline overhaul: this repo is now the single source for every managed baseline
 
 ### Removed
 
+- `lighthouse.yml`, a workflow that did nothing; a repo that wants Lighthouse calls `reusable-lighthouse.yml`
 - `.cursorrules`, `.clinerules`, `.windsurfrules` (tools read AGENTS.md natively), root `CODEOWNERS`, `release.yml`
 - Copied eslint/prettier/tsconfig and Pages-style `wrangler.toml` in `profiles/web`
 

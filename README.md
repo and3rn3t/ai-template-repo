@@ -13,8 +13,8 @@
 - **CI out of the box**: pnpm quality pipeline, CodeQL, dependency review, gitleaks, actionlint, consistency guard
 - **Git hygiene**: commitlint, lint-staged and a pre-push `pnpm validate` gate (husky)
 - **Release flow**: release-drafter with conventional-commit autolabels, Renovate via the shared preset
-- **Stack profiles**: `profiles/web` (tested starter) and `profiles/python`
-- **Self-checked**: `template-check.yml` lints the baseline and builds the web starter on every PR
+- **Stack profiles**: `profiles/web` and `profiles/python`, both tested starters
+- **Self-checked**: `template-check.yml` lints the baseline, builds the web starter and tests the Python one on every PR
 
 ## Getting started
 
@@ -46,11 +46,12 @@ Then replace `replace-project-name` (`package.json`, `cloudflare.config.ts`, `in
 
 ```bash
 cp profiles/python/ci.yml profiles/python/codeql.yml .github/workflows/
+cp -R profiles/python/src profiles/python/tests profiles/python/pyproject.toml .
 cp profiles/python/.pre-commit-config.yaml profiles/python/renovate.json .
 rm -rf profiles .husky .lintstagedrc.json commitlint.config.mjs .nvmrc .prettierignore Makefile .dev.vars.example .devcontainer
 ```
 
-Then add a `pyproject.toml` and rewrite the Stack and Commands sections of `AGENTS.md`.
+Then replace `replace-project-name` (`pyproject.toml`, `src/`) and `replace_project_name` (the folder in `src/`, `tests/`), and rewrite the Stack and Commands sections of `AGENTS.md`.
 
 ### Existing repo
 
@@ -66,17 +67,17 @@ React 19 · TypeScript 6 · Vite 8 · Vitest 5 · ESLint 10 (`@and3rn3t/eslint-c
 
 ## What's in here
 
-| Area            | Files                                                                                                                                                           |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AI instructions | `AGENTS.md` (source of truth), `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/project.mdc`                                                      |
-| Claude Code     | `.claude/settings.json` (permissions + hook), `.claude/hooks/`, `.claude/skills/` (also loaded by VS Code Copilot)                                              |
-| Copilot         | `.github/instructions/` (file-scoped), `.github/prompts/`, `.github/agents/`, `.github/hooks/`                                                                  |
-| CI / automation | `.github/workflows/`: ci, codeql, dependency-review, gitleaks, actionlint, consistency, labeler, label-sync, release-drafter, stale, lighthouse (disabled stub) |
-| Git hooks       | `.husky/` (commit-msg, pre-commit, pre-push), `commitlint.config.mjs`, `.lintstagedrc.json`                                                                     |
-| Community       | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, issue/PR templates, `CODEOWNERS`, labels                                     |
-| Editor / env    | `.editorconfig`, `.gitattributes`, `.vscode/`, `.devcontainer/`, `.nvmrc`, `.env.example`, `.dev.vars.example`, `Makefile`                                      |
-| Profiles        | `profiles/web/` (package.json, vite, cloudflare.config.ts, eslint/prettier/tsconfig, src), `profiles/python/` (ci, codeql, pre-commit, renovate)                |
-| Docs            | `docs/README-STANDARD.md` (scored README shape), README/ARCHITECTURE/PRD/ROADMAP/ADR templates, `docs/AI-CUSTOMIZATION-GUIDE.md`                                |
+| Area            | Files                                                                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AI instructions | `AGENTS.md` (source of truth), `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/project.mdc`                                                              |
+| Claude Code     | `.claude/settings.json` (permissions + hook), `.claude/hooks/`, `.claude/skills/` (also loaded by VS Code Copilot)                                                      |
+| Copilot         | `.github/instructions/` (file-scoped), `.github/prompts/`, `.github/agents/`, `.github/hooks/`                                                                          |
+| CI / automation | `.github/workflows/`: ci, codeql, dependency-review, gitleaks, actionlint, consistency, labeler, label-sync, release-drafter, stale                                     |
+| Git hooks       | `.husky/` (commit-msg, pre-commit, pre-push), `commitlint.config.mjs`, `.lintstagedrc.json`                                                                             |
+| Community       | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, issue/PR templates, `CODEOWNERS`, labels                                             |
+| Editor / env    | `.editorconfig`, `.gitattributes`, `.vscode/`, `.devcontainer/`, `.nvmrc`, `.env.example`, `.dev.vars.example`, `Makefile`                                              |
+| Profiles        | `profiles/web/` (package.json, vite, cloudflare.config.ts, eslint/prettier/tsconfig, src), `profiles/python/` (pyproject, src, tests, ci, codeql, pre-commit, renovate) |
+| Docs            | `docs/README-STANDARD.md` (scored README shape), README/ARCHITECTURE/PRD/ROADMAP/ADR templates, `docs/AI-CUSTOMIZATION-GUIDE.md`                                        |
 
 ## How baseline changes reach other repos
 

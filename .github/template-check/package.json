@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "What template-check.yml formats the baseline with. Exact versions, so that Renovate offers each update.",
+  "devDependencies": {
+    "@and3rn3t/eslint-config": "0.4.0",
+    "prettier": "3.9.10"
+  }
+}
